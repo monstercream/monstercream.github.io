@@ -1,0 +1,37 @@
+# Puts the packed game (build/part-*) on GitHub Pages: https://monstercream.github.io/impact_dash/
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://monstercream.github.io/impact_dash/
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack
+        run: |
+          mkdir -p _site/impact_dash/unity
+          cat build/part-* | tar -xz -C _site/impact_dash/unity --no-same-owner
+          test -s _site/impact_dash/unity/index.html
+          cp home.html _site/impact_dash/index.html
+          chmod -R a+rX _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
