@@ -1,0 +1,35 @@
+@font-face { font-family: Title; src: url(title.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Body; src: url(body.woff2) format("woff2"); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #17123a; color: #fff; font: 18px/1.7 Body, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; word-break: keep-all; }
+h1, h2 { font-family: Title, Body, sans-serif; font-weight: 400; line-height: 1.25; }
+h2 { font-size: 34px; margin: 0 0 20px; color: #ffe27a; }
+h3 { margin: 0 0 4px; font-size: 21px; font-weight: 400; }
+p { margin: 0 0 14px; }
+a { color: #ffe27a; }
+.in { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+section { padding: 56px 0; }
+.alt { background: #221a52; }
+.top { background: #6a4ad8 url(img/sky.webp) center / cover; padding: 40px 0 48px; text-align: center; }
+.top img { width: min(560px, 88%); height: auto; }
+.top h1 { font-size: 30px; margin: 8px 0 22px; text-shadow: 0 2px 0 #17123a, 0 0 8px #17123a; }
+.play { display: inline-block; background: #ffe27a; color: #2a1c66; font-size: 26px; text-decoration: none; padding: 12px 44px; border: 3px solid #fff; border-radius: 14px; }
+.play:hover, .play:focus-visible { background: #fff; }
+.note { margin: 16px auto 0; width: fit-content; max-width: 100%; font-size: 16px; background: #17123acc; border-radius: 10px; padding: 6px 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.box { background: #6a4ad8; border: 2px solid #fff; border-radius: 14px; padding: 18px 20px; }
+.box p { margin: 0; font-size: 17px; }
+.heroes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.heroes li { background: #6a4ad8; border: 2px solid #fff; border-radius: 14px; padding: 12px 10px; text-align: center; }
+.heroes img { height: 200px; max-width: 100%; object-fit: contain; }
+.heroes b { display: block; font-weight: 400; font-size: 20px; }
+.heroes span { font-size: 16px; color: #e4dcff; }
+.isles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.isles figure { margin: 0; }
+.isles img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 2px solid #fff; border-radius: 14px; }
+.isles figcaption { padding-top: 6px; }
+footer { padding: 28px 0; font-size: 16px; color: #cfc4ff; text-align: center; }
+.doc { max-width: 760px; }
+.doc h1 { font-size: 36px; color: #ffe27a; }
+.doc h2 { font-size: 24px; margin: 34px 0 8px; }
+@media (max-width: 720px) { .heroes, .isles { grid-template-columns: repeat(2, 1fr); } .heroes img { height: 150px; } h2 { font-size: 28px; } .top h1 { font-size: 23px; } section { padding: 40px 0; } }
